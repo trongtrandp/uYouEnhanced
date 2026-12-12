@@ -86,7 +86,10 @@ jobs:
           # Intel runners get no Homebrew bottles; upgrading preinstalled formulae (pipx) builds from source and fails
           HOMEBREW_NO_INSTALL_UPGRADE: 1
         run: |
-          brew install ldid dpkg make wget unzip jq pipx meson ninja gnu-sed autoconf automake libtool pkgconf pngquant
+          brew install ldid dpkg make wget unzip jq pipx ninja gnu-sed autoconf automake libtool pkgconf pngquant
+          # brew's meson pulls python@3.15, which has no Intel bottle and fails to link; use the runner's Python instead
+          pipx install meson
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
 
       - name: Set PATH
         run: echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
