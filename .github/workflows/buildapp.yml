@@ -82,6 +82,9 @@ jobs:
           submodules: recursive
 
       - name: Install Dependencies
+        env:
+          # Intel runners get no Homebrew bottles; upgrading preinstalled formulae (pipx) builds from source and fails
+          HOMEBREW_NO_INSTALL_UPGRADE: 1
         run: |
           brew install ldid dpkg make wget unzip jq pipx meson ninja gnu-sed autoconf automake libtool pkgconf pngquant
 
